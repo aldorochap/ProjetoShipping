@@ -22,3 +22,12 @@ Validar inputs de diversas fontes (Vendedores, Balanças, Scanners) e utilizar l
 * **Redução de Custos:** Evita erros de cubagem e cobranças indevidas de frete.
 * **Excelência Operacional:** Automatiza a correção de erros humanos na entrada de dados.
 * **Escalabilidade:** Arquitetura orientada a eventos que suporta o crescimento da malha logística regional.
+
+## 🤖 Integração com GenAI (Extração de Atributos)
+O projeto conta com um **Consumer de IA** que:
+1. **Recebe links de imagens** via Kafka (Padrão Claim Check).
+2. **Simula a inferência de Machine Learning** para extrair peso e dimensões a partir de metadados/pixels.
+3. **Normaliza o dado** e o injeta de volta no ecossistema de Shipping como um *Golden Record*.
+
+### 🛠️ Fluxo de Dados:
+`App Vendedor (Link)` -> `Kafka (Ingestão)` -> `Consumer Go (GenAI)` -> `Kafka (Golden Record)` -> `Auditoria/Shipping`
