@@ -1,0 +1,24 @@
+# 📦 Smart Shipping - Atributos e Golden Record
+
+Este projeto demonstra um pipeline de dados para logística (Shipping), focado em garantir a integridade de atributos físicos de produtos através de **Detecção de Anomalias** e consolidação de **Golden Records**.
+
+## 🎯 Objetivo do Projeto
+Validar inputs de diversas fontes (Vendedores, Balanças, Scanners) e utilizar lógica de Machine Learning (heurísticas) para detectar inconsistências em pesos e dimensões, garantindo eficiência no cálculo de frete e roteirização.
+
+## 🛠️ Tecnologias e Conceitos
+* **Go (Golang):** Alta performance para processamento transversal.
+* **Apache Kafka:** Integração assíncrona entre ecossistemas de Logística e Vendas.
+* **ML & Data Quality:** Algoritmo de detecção de *outliers* para saneamento de dados.
+* **Golden Record:** Criação de uma versão única da verdade com rastreabilidade (Timestamp/Versionamento).
+
+## 🚀 Como Executar
+1. Certifique-se de que o Docker com Kafka está rodando.
+2. Crie o tópico no Kafka:
+   `docker exec -it projetogo-kafka-1 kafka-topics --create --topic shipping-golden-records --bootstrap-server localhost:9092 --partitions 3`
+3. Execute o microserviço:
+   `go run main.go`
+
+## 📈 Impacto de Negócio
+* **Redução de Custos:** Evita erros de cubagem e cobranças indevidas de frete.
+* **Excelência Operacional:** Automatiza a correção de erros humanos na entrada de dados.
+* **Escalabilidade:** Arquitetura orientada a eventos que suporta o crescimento da malha logística regional.
